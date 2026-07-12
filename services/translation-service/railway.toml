@@ -1,5 +1,7 @@
 [build]
 builder = "nixpacks"
+nixpacksConfigPath = ".nixpacks.toml"
 
 [deploy]
 startCommand = "python translation_server.py"
+
