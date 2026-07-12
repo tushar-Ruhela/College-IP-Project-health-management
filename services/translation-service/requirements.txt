@@ -1,4 +1,6 @@
-openai-whisper==20231117
+setuptools>=70.0
+wheel>=0.40.0
+openai-whisper>=20240930
 google-generativeai==0.3.2
 gtts==2.5.1
 
