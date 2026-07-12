@@ -7,7 +7,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
  * Exact copy of Saral_Pro implementation, adapted for base64 images
  */
 
-const API_KEY = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || 'AIzaSyAi_U9j7785UhNCBW20rHB-DHcLYhWbvjc';
+const API_KEY = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
 
 async function scanMedicine(imageData, language = 'en') {
   try {
@@ -45,7 +45,7 @@ async function scanMedicine(imageData, language = 'en') {
 
     // Exact copy of Saral_Pro initialization
     const genAI = new GoogleGenerativeAI(API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-pro" });
+    const model = genAI.getGenerativeModel({ model: process.env.GEMINI_VISION_MODEL || "gemini-2.5-flash" });
 
     // Prompt to extract structured medicine information
     const prompt = `
