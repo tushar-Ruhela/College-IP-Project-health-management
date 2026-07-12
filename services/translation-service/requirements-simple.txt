@@ -4,3 +4,4 @@ openai-whisper
 google-generativeai
 gtts
 requests
+python-dotenv

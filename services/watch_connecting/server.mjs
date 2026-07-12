@@ -10,7 +10,7 @@ app.use(cors());
 
 const CLIENT_ID = process.env.STRAVA_CLIENT_ID;
 const CLIENT_SECRET = process.env.STRAVA_CLIENT_SECRET;
-const REDIRECT_URI = "https://brooks-incondite-jabberingly.ngrok-free.dev/exchange_token";
+const REDIRECT_URI = process.env.REDIRECT_URI || "http://localhost:8080/exchange_token";
 
 let access_token = null;
 let refresh_token = null;

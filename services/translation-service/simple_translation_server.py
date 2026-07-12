@@ -6,6 +6,10 @@ from gtts import gTTS
 import tempfile
 import os
 import warnings
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Suppress warnings
 warnings.filterwarnings('ignore')
@@ -13,8 +17,13 @@ warnings.filterwarnings('ignore')
 app = Flask(__name__)
 CORS(app)  # Enable CORS for React
 
-# Configure Gemini
-genai.configure(api_key="AIzaSyBU5cZecPtp5oftEoITHIawSEF-OUrSIvc")
+# Configure Gemini - read API key from environment variable (NEVER hardcode)
+google_api_key = os.environ.get("GOOGLE_API_KEY")
+if not google_api_key:
+    raise ValueError("GOOGLE_API_KEY environment variable is not set. Please add it to your .env file or hosting environment.")
+
+genai.configure(api_key=google_api_key)
+print("✅ Gemini API configured")
 
 print("🔄 Loading Whisper model...")
 whisper_model = whisper.load_model("tiny")
