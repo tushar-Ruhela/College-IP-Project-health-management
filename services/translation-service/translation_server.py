@@ -12,8 +12,7 @@ from flask_cors import CORS
 import whisper
 import google.generativeai as genai
 from gtts import gTTS
-import pygame
-import sounddevice as sd
+
 import base64
 import json
 
@@ -30,8 +29,7 @@ socketio = SocketIO(app, cors_allowed_origins="*", async_mode='eventlet')
 # Configure APIs
 genai.configure(api_key="AIzaSyBU5cZecPtp5oftEoITHIawSEF-OUrSIvc")
 
-# Initialize pygame for audio playback
-pygame.mixer.init()
+
 
 # Language mapping
 LANG_MAP = {
