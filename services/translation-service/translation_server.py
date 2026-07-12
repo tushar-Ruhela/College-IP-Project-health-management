@@ -245,5 +245,6 @@ def handle_audio_translation(data):
 
 if __name__ == '__main__':
     print("🚀 Starting Translation Service...")
-    print("📡 WebSocket server will be available at http://localhost:5000")
-    socketio.run(app, host='0.0.0.0', port=5000, debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    print(f"📡 WebSocket server will be available at http://localhost:{port}")
+    socketio.run(app, host='0.0.0.0', port=port, debug=False)
