@@ -39,7 +39,11 @@ import { findDoctorsByLocationTool } from './tools/find-doctors.js';
 
 // Initialize Gemini Flash model
 const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-const apiKey = process.env.GOOGLE_API_KEY || "AIzaSyAaBgJekv3pqbVPcv8jx6sCDBiM5nJKEvA";
+const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+
+if (!apiKey) {
+  throw new Error('GOOGLE_API_KEY or GEMINI_API_KEY must be set in environment variables');
+}
 
 console.log('🚀 [LLM] Initializing Gemini model...');
 console.log('📋 [LLM] Model name:', modelName);
@@ -48,7 +52,7 @@ console.log('🔑 [LLM] API key:', 'GOOGLE_API_KEY = ', apiKey, apiKey ? `${apiK
 const model = new ChatGoogleGenerativeAI({
   modelName,
   temperature: 0.7,
-  maxOutputTokens: 2048,
+  maxOutputTokens: 8192,
   apiKey,
 });
 

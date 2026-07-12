@@ -81,7 +81,7 @@ export async function processChatWithEnhancedAgent(
     const model = new ChatGoogleGenerativeAI({
       modelName,
       temperature: 0.7,
-      maxOutputTokens: 2048,
+      maxOutputTokens: 8192,
       apiKey,
     });
 

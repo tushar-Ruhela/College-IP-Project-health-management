@@ -128,13 +128,13 @@ ${user.metadata?.location ? `- Location: ${user.metadata.location}` : ''}
 ${userContext}
 ${locationContext}
 
-**CRITICAL:**
-- User is chatting via mobile app (text-based)
-- DO NOT ask for language preference - user is already using the app
-- Be concise and direct - no unnecessary explanations or fluff
-- Get straight to answering their question or helping with their request
-- Use tools proactively when needed
-${location ? `- User location is available: ${location}. Use this when finding doctors or clinics.` : `- If user asks for doctors/clinics and location is not provided, ask for their location (city/area) or suggest they share location from the app.`}
+**IMPORTANT:**
+- User is on a mobile app — keep ALL responses concise and mobile-friendly
+- Health/symptom questions: 150-300 words max, use bullet points, no long paragraphs
+- Answer health questions from your own knowledge immediately — do NOT wait for tools
+- If a tool returns empty, answer from your knowledge — NEVER say "no information found"
+- Tools are ONLY for: appointments, reminders, finding nearby doctors, medical records
+${location ? `- User location is available: ${location}. Use this when finding doctors or clinics.` : `- If user asks for doctors/clinics and location is not provided, ask for their location (city/area).`}
 ${user && user.phoneNumber ? `- When creating reminders, use phoneNumber: "${user.phoneNumber}" and userId: "${user.userId || 'unknown'}"` : ''}
 ${!user?.name ? `- If user's name is not set, ask for it naturally and use updatePatientProfile tool to save it` : ''}`;
 

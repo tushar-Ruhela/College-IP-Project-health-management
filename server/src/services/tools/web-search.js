@@ -21,9 +21,9 @@ async function performWebSearch(query) {
     // In production, integrate with a proper search API (Tavily, Serper, etc.)
     
     const model = new ChatGoogleGenerativeAI({
-      modelName: 'gemini-2.0-flash-exp',
+      modelName: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
       temperature: 0.3,
-      maxOutputTokens: 1024,
+      maxOutputTokens: 4096,
       apiKey,
     });
 
